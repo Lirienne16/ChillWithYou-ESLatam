@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ChillWithYou_ESLatam_Instalador</AssemblyName>
+    <RootNamespace>ChillWithYouSpanishInstaller</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Authors>Susumi</Authors>
+    <Company>Susumi</Company>
+    <Product>Chill With You — Traducción no oficial al español latinoamericano</Product>
+    <Description>Instalador de la traducción no oficial al español latinoamericano realizada por Susumi.</Description>
+    <Copyright>Traducción no oficial © Susumi</Copyright>
+    <AssemblyTitle>Chill With You — Español Latinoamérica</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <InformationalVersion>1.0</InformationalVersion>
+    <NeutralLanguage>es-MX</NeutralLanguage>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+
+    <PluginProject>$(MSBuildThisFileDirectory)..\plugin\ChillWithYou.ESLatam.csproj</PluginProject>
+    <PluginDll>$(MSBuildThisFileDirectory)..\plugin\bin\Release\netstandard2.1\ChillWithYou.ESLatam.dll</PluginDll>
+    <BepInExVersion>5.4.23.6</BepInExVersion>
+    <BepInExZip>$(MSBuildThisFileDirectory)..\vendor\BepInEx_win_x64_$(BepInExVersion).zip</BepInExZip>
+    <BepInExUrl>https://github.com/BepInEx/BepInEx/releases/download/v$(BepInExVersion)/BepInEx_win_x64_$(BepInExVersion).zip</BepInExUrl>
+    <BepInExSha256>6C57A714A892EFB4E9E1FEF63D608A3391F30EC984031C465404E4EE381A0755</BepInExSha256>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\translation\es_latam.json" LogicalName="SusumiMod.Translations" />
+    <EmbeddedResource Include="$(PluginDll)" LogicalName="SusumiMod.Plugin" />
+    <EmbeddedResource Include="$(BepInExZip)" LogicalName="SusumiMod.BepInEx" />
+  </ItemGroup>
+
+  <Target Name="PreparePayloads" BeforeTargets="BeforeBuild">
+    <MSBuild Projects="$(PluginProject)" Targets="Restore" Properties="Configuration=Release" />
+    <MSBuild Projects="$(PluginProject)" Targets="Build" Properties="Configuration=Release" />
+
+    <DownloadFile Condition="!Exists('$(BepInExZip)')" SourceUrl="$(BepInExUrl)"
+                  DestinationFolder="$(MSBuildThisFileDirectory)..\vendor" />
+    <GetFileHash Files="$(BepInExZip)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="BepInExActualHash" />
+    </GetFileHash>
+    <Error Condition="'$(BepInExActualHash)' != '$(BepInExSha256)'"
+           Text="BepInEx descargado no coincide con el SHA-256 esperado ($(BepInExActualHash))." />
+  </Target>
+</Project>

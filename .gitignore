@@ -1,0 +1,9 @@
+bin/
+obj/
+*.user
+*.pdb
+Assets/
+vendor/
+dist/
+.venv/
+__pycache__/

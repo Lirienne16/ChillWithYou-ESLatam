@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "installerUrl": "https://github.com/Lirienne16/ChillWithYou-ESLatam/releases/download/v1.0/ChillWithYou_ESLatam_Instalador.exe",
+  "sha256": "",
+  "notes": "",
+  "translation": {
+    "version": "2026.11.29",
+    "url": "https://raw.githubusercontent.com/Lirienne16/ChillWithYou-ESLatam/v1.0/translation/es_latam.json",
+    "sha256": "D5399C4B67526BD923277B9C74FAC50FB40C49FD560F6D87F6535F08E480400A"
+  }
+}
